@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotation Sheet - Custom Cargo Mesh Net</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #333;
+        }
+        .header h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .quote-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section h2 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 3px solid #2f54eb;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 14px;
+        }
+        th {
+            background-color: #f5f7fa;
+            font-weight: 600;
+            color: #333;
+        }
+        .note-item {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-left: 15px;
+            margin-bottom: 10px;
+        }
+        .export-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #2f54eb;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin: 20px 0;
+        }
+        .export-btn:hover {
+            background-color: #1d39c4;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 报价单头部 -->
+        <div class="header">
+            <h1>QUOTATION SHEET</h1>
+            <div class="quote-info">
+                <div>Quotation No.: Q20251129001</div>
+                <div>Date: November 29, 2025</div>
+            </div>
+        </div>
+
+        <!-- 双方信息 -->
+        <div class="section">
+            <h2>CONTRACT PARTIES</h2>
+            <table id="parties-table">
+                <tr>
+                    <<th>To (Buyer)</</th>
+                    <<th>From (Seller)</</th>
+                </tr>
+                <tr>
+                    <td>Tom Rittenburg</td>
+                    <td>Jiangxi Tenghui Knitting Elastic Mesh Co., Ltd.</td>
+                </tr>
+                <tr>
+                    <td>Contact: N/A</td>
+                    <td>Contact: +86 19979726561 | journey@tenghuiknitting.com</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 产品&样品信息 -->
+        <div class="section">
+            <h2>PRODUCT & SAMPLE INFORMATION</h2>
+            <table id="product-sample-table">
+                <tr>
+                    <<th>Item Name</</th>
+                    <<th>Brand</</th>
+                    <<th>Model</</th>
+                    <<th>Material</</th>
+                    <<th>Custom Size (mm)</</th>
+                    <<th>Color</</th>
+                    <<th>Sample Service</</th>
+                </tr>
+                <tr>
+                    <td>Custom Auto Cargo Mesh Net Holder (Trunk Storage)</td>
+                    <td>tenghui</td>
+                    <td>FZ-Custom</td>
+                    <td>PP Elastic Mesh + Reinforced Edges</td>
+                    <td>366.52 (Top W) × 304.75 (Bottom W) × 65.17 (H)</td>
+                    <td>Black</td>
+                    <td>Available (Fee Apply)</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 报价详情 -->
+        <div class="section">
+            <h2>PRICING DETAILS</h2>
+            <h3 style="font-size:16px; margin:10px 0 15px 10px; color:#444;">Option 1: Sample Order</h3>
+            <table id="sample-table">
+                <tr>
+                    <<th>Description</</th>
+                    <<th>Fee (USD)</</th>
+                    <<th>Note</</th>
+                </tr>
+                <tr>
+                    <td>Custom Sample (1 Piece)</td>
+                    <td>15.00</td>
+                    <td>Refundable if bulk order ≥ 50 pieces</td>
+                </tr>
+                <tr>
+                    <td>International Shipping (DHL/UPS)</td>
+                    <td>25.00</td>
+                    <td>Estimated, Subject to Actual Weight</td>
+                </tr>
+                <tr>
+                    <<th>Total Sample Cost</</th>
+                    <<th>40.00</</th>
+                    <<th>Payable Before Production</</th>
+                </tr>
+            </table>
+
+            <h3 style="font-size:16px; margin:20px 0 15px 10px; color:#444;">Option 2: Bulk Order</h3>
+            <table id="bulk-table">
+                <tr>
+                    <<th>Product Description</</th>
+                    <<th>Unit Price (USD)</</th>
+                    <<th>MOQ</</th>
+                    <<th>Total Amount (USD, MOQ)</</th>
+                </tr>
+                <tr>
+                    <td>Custom Cargo Mesh Net (Model FZ-Custom)</td>
+                    <td>4.50</td>
+                    <td>50 Pieces</td>
+                    <td>225.00</td>
+                </tr>
+            </table>
+            <div class="note-item">Packaging: 1 pc/OPP bag; 20 pcs/export carton (30×20×15cm; 6kg/carton)</div>
+            <div class="note-item">Price Note: ≥100pcs: $4.20/pc (adjusts with order quantity)</div>
+        </div>
+
+        <!-- 交易条款 -->
+        <div class="section">
+            <h2>TERMS & CONDITIONS</h2>
+            <table id="terms-table">
+                <tr>
+                    <<th>Term Type</</th>
+                    <<th>Specific Content</</th>
+                </tr>
+                <tr>
+                    <td>Payment Terms</td>
+                    <td>Sample: 100% full payment before production; Bulk: 30% deposit before production, 70% balance before shipment</td>
+                </tr>
+                <tr>
+                    <td>Lead Time</td>
+                    <td>Sample: 5 working days; Bulk: 7 working days (after payment received)</td>
+                </tr>
+                <tr>
+                    <td>Shipping</td>
+                    <td>Loading Port: Shenzhen Port; Bulk: Freight collect; Sample: Door-to-door</td>
+                </tr>
+                <tr>
+                    <td>Validity</td>
+                    <td>Valid for 10 days from quotation date</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Excel导出按钮 -->
+        <button class="export-btn" onclick="exportToExcel()">Export to Excel</button>
+    </div>
+
+    <script>
+        function exportToExcel() {
+            const wb = XLSX.utils.book_new();
+            
+            // 双方信息表
+            const partiesWs = XLSX.utils.table_to_sheet(document.getElementById('parties-table'));
+            XLSX.utils.book_append_sheet(wb, partiesWs, 'Contract Parties');
+
+            // 产品&样品信息表
+            const productSampleWs = XLSX.utils.table_to_sheet(document.getElementById('product-sample-table'));
+            XLSX.utils.book_append_sheet(wb, productSampleWs, 'Product & Sample Info');
+
+            // 样品报价表
+            const sampleWs = XLSX.utils.table_to_sheet(document.getElementById('sample-table'));
+            XLSX.utils.book_append_sheet(wb, sampleWs, 'Sample Pricing');
+
+            // 批量报价表
+            const bulkWs = XLSX.utils.table_to_sheet(document.getElementById('bulk-table'));
+            XLSX.utils.book_append_sheet(wb, bulkWs, 'Bulk Pricing');
+
+            // 交易条款表
+            const termsWs = XLSX.utils.table_to_sheet(document.getElementById('terms-table'));
+            XLSX.utils.book_append_sheet(wb, termsWs, 'Terms & Conditions');
+
+            XLSX.writeFile(wb, 'Custom_Cargo_Mesh_Net_Quotation.xlsx');
+        }
+    </script>
+</body>
+</html>
